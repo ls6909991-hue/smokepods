@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido - SmokePods</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <form class="auth-form" id="delivery-form">
+            <h2>Dados de Entrega</h2>
+            <p>Prazo: <strong>Até 3 dias úteis</strong></p>
+            
+            <input type="text" id="cep" placeholder="CEP" required>
+            <input type="text" id="rua" placeholder="Endereço" required>
+            <input type="text" id="numero" placeholder="Número" required>
+            <input type="text" id="bairro" placeholder="Bairro" required>
+
+            <div class="payment-methods">
+                <p>Total do Pedido: <strong>R$ 200,00</strong></p>
+                <button type="button" onclick="pagarCartao()" class="btn-cartao">💳 Pagar com Cartão</button>
+                <button type="button" onclick="mostrarPix()" class="btn-pix">💎 Pagar com PIX</button>
+            </div>
+
+            <div id="pix-area" style="display:none; margin-top:20px; border: 1px solid #00d46a; padding:10px;">
+                <p style="font-size:0.8rem;">Copie o código PIX abaixo:</p>
+                <textarea id="pix-copy" readonly style="width:100%; font-size:0.6rem; height:60px;">00020101021226840014BR.GOV.BCB.PIX01367af3998c-90e5-4dbe-bf93-a707e97506810222Pagamento kauan-martin5204000053039865406200.005802BR592565112421 KAUAN MARTINS SA6014EMBU DAS ARTES62290525QRCCsOfQrdB7zMS5HBbSW5uch63040BA7</textarea>
+                <button type="button" onclick="copiarPix()" style="width:100%; background:#444; color:white; margin-top:5px;">Copiar Código</button>
+                <p style="font-size:0.7rem; margin-top:10px;">Após pagar, envie o comprovante no WhatsApp!</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function pagarCartao() {
+            if(document.getElementById('delivery-form').checkValidity()) {
+                window.location.href = "https://link.infinitepay.io/kauan-martins-0d0/VC1D-3sLf2FZxC7-200,00";
+            } else { alert("Preencha o endereço!"); }
+        }
+        function mostrarPix() {
+            if(document.getElementById('delivery-form').checkValidity()) {
+                document.getElementById('pix-area').style.display = 'block';
+            } else { alert("Preencha o endereço!"); }
+        }
+        function copiarPix() {
+            const txt = document.getElementById("pix-copy");
+            txt.select();
+            navigator.clipboard.writeText(txt.value);
+            alert("PIX Copiado!");
+        }
+    </script>
+</body>
+</html>

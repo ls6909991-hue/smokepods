@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmokePods | Nikbar 10K Puffs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SMOKEPODS</div>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="carrinho.html" class="cart-btn" id="cart-count">Carrinho (0)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="flyer-section">
+        <img src="flyer-nikbar.png" alt="Nikbar 10K Puffs" class="flyer-img">
+    </section>
+
+    <div class="delivery-banner">
+        🚀 RECEBA EM ATÉ 3 DIAS ÚTEIS EM SUA CASA!
+    </div>
+
+    <main class="products">
+        <div class="grid-produtos">
+            <div class="card">
+                <h3>Strawberry Apple Watermelon</h3>
+                <span class="price">R$ 49,00</span>
+                <button onclick="adicionarAoCarrinho('Strawberry Apple Watermelon', 49.00)">Adicionar</button>
+            </div>
+            <div class="card">
+                <h3>Pineapple Ice</h3>
+                <span class="price">R$ 49,00</span>
+                <button onclick="adicionarAoCarrinho('Pineapple Ice', 49.00)">Adicionar</button>
+            </div>
+            <div class="card">
+                <h3>Blueberry Ice</h3>
+                <span class="price">R$ 49,00</span>
+                <button onclick="adicionarAoCarrinho('Blueberry Ice', 49.00)">Adicionar</button>
+            </div>
+            <div class="card">
+                <h3>Watermelon Ice</h3>
+                <span class="price">R$ 49,00</span>
+                <button onclick="adicionarAoCarrinho('Watermelon Ice', 49.00)">Adicionar</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem('smokepods_cart')) || [];
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({nome, preco});
+            localStorage.setItem('smokepods_cart', JSON.stringify(carrinho));
+            document.getElementById('cart-count').innerText = `Carrinho (${carrinho.length})`;
+            alert(nome + " adicionado!");
+        }
+        document.getElementById('cart-count').innerText = `Carrinho (${carrinho.length})`;
+    </script>
+</body>
+</html>
